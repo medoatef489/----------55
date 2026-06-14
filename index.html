@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>أسئلة أكمل | تأخر الكلام (الفصل الأول والثاني)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* CSS Variables for Light/Dark */
+    :root {
+      --bg-body: #f4f7fc;
+      --bg-surface: #ffffff;
+      --text-primary: #1e2a3e;
+      --text-secondary: #2c3e50;
+      --border-light: #dce5ef;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      --btn-primary: #1e6f5c;
+      --btn-primary-hover: #0f5a49;
+      --btn-check: #2c7da0;
+      --btn-check-hover: #1f5e7e;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --correct-badge: #2b9348;
+      --wrong-badge: #e85d04;
+      --accent-gold: #f4a261;
+      --chapter-tab-bg: #e9ecef;
+      --chapter-tab-active: #ffffff;
+    }
+
+    body.dark {
+      --bg-body: #121826;
+      --bg-surface: #1e2a3a;
+      --text-primary: #f0f3f8;
+      --text-secondary: #cfdfed;
+      --border-light: #2d3e4f;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      --btn-primary: #2c9c84;
+      --btn-primary-hover: #3eb69c;
+      --btn-check: #4895ef;
+      --btn-check-hover: #6aaef5;
+      --input-bg: #2a3b4e;
+      --input-border: #3f5568;
+      --chapter-tab-bg: #19232f;
+      --chapter-tab-active: #1f2c3c;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* header & theme toggle */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--btn-primary), var(--accent-gold));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .theme-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 60px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--card-shadow);
+      transition: 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--border-light);
+    }
+
+    /* chapter tabs */
+    .chapter-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--chapter-tab-bg);
+      border: none;
+      padding: 0.8rem 1.8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* questions grid */
+    .questions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .question-card {
+      background: var(--bg-surface);
+      border-radius: 28px;
+      padding: 1.2rem 1.6rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-light);
+      transition: transform 0.1s ease;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .blank {
+      display: inline-block;
+      background: var(--input-bg);
+      border-bottom: 2px dashed var(--btn-primary);
+      min-width: 130px;
+      padding: 0 0.2rem;
+      font-weight: 700;
+      color: var(--btn-primary);
+      margin: 0 0.15rem;
+    }
+
+    .input-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .answer-input {
+      flex: 2;
+      min-width: 180px;
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .answer-input:focus {
+      border-color: var(--btn-primary);
+      box-shadow: 0 0 0 2px rgba(30,111,92,0.2);
+    }
+
+    .check-btn {
+      background: var(--btn-check);
+      border: none;
+      padding: 8px 22px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .check-btn:hover {
+      background: var(--btn-check-hover);
+      transform: scale(0.97);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-correct {
+      color: var(--correct-badge);
+      font-weight: 600;
+    }
+
+    .feedback-wrong {
+      color: var(--wrong-badge);
+      font-weight: 500;
+    }
+
+    .correct-answer-hint {
+      background: var(--chapter-tab-bg);
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border-color: var(--border-light);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 1rem;
+      }
+      .question-card {
+        padding: 1rem;
+      }
+      .input-area {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .check-btn {
+        width: fit-content;
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header-row">
+    <h1>📖 أسئلة أكمِل (الفصل الأول والثاني)<br><span style="font-size: 0.9rem; color: var(--text-secondary);">تأخر الكلام | 40 سؤالاً تفاعلياً</span></h1>
+    <div class="theme-toggle" id="themeToggleBtn">
+      <span>🌙</span> <span id="themeLabel">الوضع الليلي</span>
+    </div>
+  </div>
+
+  <!-- chapter navigation -->
+  <div class="chapter-tabs">
+    <button class="tab-btn active" data-chapter="1">📘 الفصل الأول: مفاهيم اللغة ووظائفها</button>
+    <button class="tab-btn" data-chapter="2">📗 الفصل الثاني: تأخر الكلام والتعريفات والمحكات</button>
+  </div>
+
+  <!-- dynamic content for questions will be injected here -->
+  <div id="questionsContainer" class="questions-grid"></div>
+  <footer>✅ اكتب الإجابة في الخانة ثم اضغط (تحقق) — الإجابات مختصرة (1–4 كلمات) وفق المحتوى العلمي للفصلين</footer>
+</div>
+
+<script>
+  // ------------------------------------------------------------
+  // QUESTIONS BANK (20 for Chapter 1, 20 for Chapter 2)
+  // Each question: text with '______' placeholders (multiple blanks allowed but answer short)
+  // We store expected answers as array of strings (trimmed, normalized, case-insensitive)
+  // Since blanks are multiple, but we design each question with one clear blank or combined short answer.
+  // Based on the original PDF content: "أكمل" typical.
+  // We'll extract key terminologies from the provided chapters (functions, organs, definitions, symptoms)
+  // ------------------------------------------------------------
+
+  const questionsChapter1 = [
+    { text: "من وظائف اللغة حسب العرض الأول: تسجيل الخبرات والتاريخ لربط الحاضر بالماضي يسمى ........", expected: ["حفظ التراث"] },
+    { text: "وظيفة اللغة التي تساعد المضطربين نفسياً على التعبير عن انفعالاتهم المكبوتة هي ........", expected: ["التفريغ النفسي"] },
+    { text: "بحسب 'هيرتشيج وبارك'، وظيفة إشباع حاجات الفرد والتعبير عن رغباته تسمى ........", expected: ["النفعية"] },
+    { text: "وظيفة اللغة الخاصة بترتيب وتوجيه الأفعال والسلوكيات هي ........", expected: ["التنظيمية"] },
+    { text: "المقوم الأساسي لنمو اللغة ويشمل حاستي السمع والبصر هو ........", expected: ["سلامة القنوات الحسية", "القنوات الحسية"] },
+    { text: "من المقومات الأربعة لنمو اللغة: ........ الحيطة، الاستقرار النفسي يسرّع النمو اللغوي", expected: ["الصحة النفسية"] },
+    { text: "العملية الأولى في ميكانيكية إنتاج الكلام والتي توفر هواء الزفير هي ........", expected: ["التنفس"] },
+    { text: "إنتاج الصوت الأساسي بواسطة الحنجرة واهتزاز الأحبال الصوتية يسمى ........", expected: ["إخراج الصوت"] },
+    { text: "استخدام أعضاء مثل الشفتين والأسنان وسقف الحلق لإخراج الأصوات بدقة يسمى ........", expected: ["نطق الحروف", "التشكيل"] },
+    { text: "العضو الأكثر حركة في الفم لتشكيل الحروف المختلفة هو ........", expected: ["اللسان"] },
+    { text: "الفراغ الرنان الذي يُدفع من خلاله الهواء لتضخيم أصوات مثل الميم والنون هو ........", expected: ["الفراغ الأنفي"] },
+    { text: "من وظائف الفص الأيسر من الدماغ: معالجة اللغة، والاستماع، و........ التحليلي", expected: ["التفسير التحليلي"] },
+    { text: "الفص الأيمن مسؤول عن إدراك الأصوات غير اللغوية ومهارات تقدير ........ البصري", expected: ["الفراغ"] },
+    { text: "العضو الذي يحتوي على الأوتار الصوتية ويهتز لإنتاج الصوت الأساسي هو ........", expected: ["الحنجرة"] },
+    { text: "تفاعل الطفل المستمر مع الأشخاص المحيطين يلعب دوراً حيوياً في ........ اللغوية", expected: ["إثراء الحصيلة", "تنمية الحصيلة"] },
+    { text: "وظيفة 'التخيلية' حسب هيرتشيج وبارك تعني الإنتاج الفكري والأدبي مثل ........", expected: ["القصص والأشعار"] },
+    { text: "من وظائف اللغة: أداة لاكتساب المعلومات وحفظ المواد الدراسية تسمى ........", expected: ["التعلم"] },
+    { text: "وظيفة السيطرة والطغيان تستخدم للتأثير على الآخرين كما في ........", expected: ["الدعاية"] },
+    { text: "عملية تضخيم الصوت عبر استجابة الذبذبات في سقف الحلق هي ........", expected: ["رنين الصوت"] },
+    { text: "عضو التنفس الأساسي الذي يطول زمن خروج هواء الزفير أثناء الكلام هو ........", expected: ["الحجاب الحاجز"] }
+  ];
+
+  const questionsChapter2 = [
+    { text: "حسب موسوعة التربية الخاصة: تأخر الكلام هو تكوين لغوي أقل من المعتاد مقارنة بـ ........", expected: ["العمر، الجنس، والذكاء"] },
+    { text: "عرف فتحي الشرقاوي (1993) تأخر الكلام بأنه فقر في وحدات الكلام مقارنة بـ ........", expected: ["متوسط كلمات الأطفال العاديين"] },
+    { text: "فيصل محمد (1999) وصف التأخر اللغوي بأنه ضعف في ........", expected: ["الحصيلة اللغوية"] },
+    { text: "وفقاً للسرطاوي (2002) تأخر الكلام هو استخدام الطفل للغة ........ في مراحل النمو", expected: ["بسيطة للغاية"] },
+    { text: "أحد محكات اكتشاف المتأخرين في الكلام: لا يستخدم الإيماءات عند إتمام ........ شهراً", expected: ["12"] },
+    { text: "محك: لا يعبر باستخدام الكلمات البسيطة في عمر ........ شهراً", expected: ["18"] },
+    { text: "إذا كان الطفل لا يستخدم الجمل البسيطة في عمر 3 سنوات، فهذا من ........ تأخر الكلام", expected: ["محكات الاكتشاف"] },
+    { text: "من العوامل المؤثرة في تأخر الكلام: ........ وسلامة أعضاء النطق", expected: ["الحالة الصحية"] },
+    { text: "ضعف حاسة السمع يؤثر بشدة، فالطفل ضعيف السمع الشديد لن يتكلم إلا بتدريبات ........", expected: ["خاصة مبكرة"] },
+    { text: "الفروق الفردية: يختلف الأطفال في بداية النطق، فقد يبدأ البعض في 15 شهراً وآخرون حتى سن ........", expected: ["الثامنة"] },
+    { text: "من حيث الفروق بين الجنسين، ........ أسرع في عمليات النطق من الذكور بحوالي 4 أشهر", expected: ["الإناث"] },
+    { text: "تشجيع الوالدين وتدعيمهما للطفل يسرع النطق بينما غياب ........ يقلص الحصيلة اللغوية", expected: ["التعزيز"] },
+    { text: "البيئة الفقيرة ثقافياً وذات المستويات الاجتماعية الدنيا تسبب انتشار مشكلات ........", expected: ["التأخر اللغوي"] },
+    { text: "الطفل الوحيد يمتلك حصيلة لغوية أفضل من طفل الأسرة الكبيرة بسبب زيادة ........ مع البالغين", expected: ["تفاعله"] },
+    { text: "هناك علاقة وطيدة بين الإعاقة العقلية و........ اللغوي", expected: ["التأخر"] },
+    { text: "من السمات العامة للأطفال المتأخرين في الكلام: مشكلات اللغة الاستيعابية مثل الفشل في فهم ........", expected: ["الأوامر"] },
+    { text: "الطفل المتأخر لغوياً يعاني من مشكلات اللغة التعبيرية مثل ........ المفردات", expected: ["قلة"] },
+    { text: "من السمات الاجتماعية والوجدانية: مشكلات في التفاعل تجعل الطفل يبدو عدوانياً أو ........", expected: ["منعزلاً"] },
+    { text: "من السمات الجسمية المحتملة لدى المتأخرين لغوياً: مشاكل في نمو الأسنان أو ........", expected: ["شق الحلق"] },
+    { text: "إذا كان الطفل لا يتبع النغمة الصوتية الصحيحة أثناء الكلام، فهو ضمن محكات ........", expected: ["تأخر الكلام"] }
+  ];
+
+  // Helper: Normalize answer (trim, lower, remove extra spaces, remove diacritics? but we keep simple)
+  function normalizeAnswer(str) {
+    return str.trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  // Check if user answer matches any of expected array
+  function isAnswerCorrect(userAns, expectedArray) {
+    if (!userAns.trim()) return false;
+    const normUser = normalizeAnswer(userAns);
+    return expectedArray.some(exp => normalizeAnswer(exp) === normUser);
+  }
+
+  // render specific chapter
+  let currentChapter = 1;
+  let feedbackState = {}; // store feedback html / status per question index per chapter? we store per chapter+index
+  // We'll store user inputs and feedback messages in memory using a map: key = "ch1_q0", "ch2_q5" etc.
+  let userAnswers = {};
+  let answerStatus = {}; // boolean correct or not
+
+  function renderChapter(chapterNum) {
+    const container = document.getElementById('questionsContainer');
+    const questions = chapterNum === 1 ? questionsChapter1 : questionsChapter2;
+    const prefix = chapterNum === 1 ? 'ch1' : 'ch2';
+    
+    let html = `<div class="questions-grid">`;
+    questions.forEach((q, idx) => {
+      const qid = `${prefix}_q${idx}`;
+      const savedAnswer = userAnswers[qid] || '';
+      const isCorrectSaved = answerStatus[qid];
+      // Build question text with blank placeholders replaced by styled blanks (visual but keep original)
+      let questionDisplay = q.text.replace(/\.\.\.\.+/g, '______').replace(/________/g, '______');
+      // we add explicit blank marker with dots
+      let feedbackHtml = '';
+      if (savedAnswer !== undefined && savedAnswer !== '') {
+        if (isCorrectSaved) {
+          feedbackHtml = `<div class="feedback"><span class="feedback-correct">✓ إجابة صحيحة!</span></div>`;
+        } else {
+          const expectedDisplay = q.expected.join(' أو ');
+          feedbackHtml = `<div class="feedback"><span class="feedback-wrong">✘ غير صحيحة. الإجابة الصحيحة: ${expectedDisplay}</span></div>`;
+        }
+      }
+      
+      html += `
+        <div class="question-card" data-qid="${qid}">
+          <div class="question-text">${questionDisplay}</div>
+          <div class="input-area">
+            <input type="text" class="answer-input" id="input-${qid}" placeholder="أدخل الإجابة..." value="${escapeHtml(savedAnswer)}">
+            <button class="check-btn" data-qid="${qid}" data-chapter="${chapterNum}" data-idx="${idx}">تحقق ✔️</button>
+          </div>
+          <div id="feedback-${qid}" class="feedback-container">${feedbackHtml}</div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+    
+    // Attach event listeners to all check buttons
+    document.querySelectorAll('.check-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const qid = btn.getAttribute('data-qid');
+        const chapter = parseInt(btn.getAttribute('data-chapter'));
+        const idx = parseInt(btn.getAttribute('data-idx'));
+        const inputElem = document.getElementById(`input-${qid}`);
+        const userAnswer = inputElem.value;
+        const questionObj = (chapter === 1 ? questionsChapter1 : questionsChapter2)[idx];
+        const correct = isAnswerCorrect(userAnswer, questionObj.expected);
+        // Save state
+        userAnswers[qid] = userAnswer;
+        answerStatus[qid] = correct;
+        // update feedback div
+        const feedbackDiv = document.getElementById(`feedback-${qid}`);
+        if (correct) {
+          feedbackDiv.innerHTML = `<div class="feedback"><span class="feedback-correct">✓ إجابة صحيحة!</span></div>`;
+        } else {
+          const expectedDisplay = questionObj.expected.join(' أو ');
+          feedbackDiv.innerHTML = `<div class="feedback"><span class="feedback-wrong">✘ غير صحيحة. الإجابة الصحيحة: ${expectedDisplay}</span></div>`;
+        }
+        // optional: store scroll
+      });
+    });
+  }
+  
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // light/dark mode logic
+  function initTheme() {
+    const stored = localStorage.getItem('themeMode');
+    const body = document.body;
+    if (stored === 'dark') {
+      body.classList.add('dark');
+      document.getElementById('themeLabel').innerText = 'الوضع النهاري';
+    } else {
+      body.classList.remove('dark');
+      document.getElementById('themeLabel').innerText = 'الوضع الليلي';
+    }
+  }
+  
+  function toggleTheme() {
+    const body = document.body;
+    if (body.classList.contains('dark')) {
+      body.classList.remove('dark');
+      localStorage.setItem('themeMode', 'light');
+      document.getElementById('themeLabel').innerText = 'الوضع الليلي';
+    } else {
+      body.classList.add('dark');
+      localStorage.setItem('themeMode', 'dark');
+      document.getElementById('themeLabel').innerText = 'الوضع النهاري';
+    }
+  }
+  
+  // tab switching
+  function setupTabs() {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const chapter = parseInt(btn.getAttribute('data-chapter'));
+        currentChapter = chapter;
+        tabBtns.forEach(bt => bt.classList.remove('active'));
+        btn.classList.add('active');
+        renderChapter(currentChapter);
+      });
+    });
+  }
+  
+  // additionally sync active tab on load
+  function setActiveTab(chapter) {
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach(btn => {
+      if (parseInt(btn.getAttribute('data-chapter')) === chapter) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+  
+  // Initialize everything
+  function init() {
+    initTheme();
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', toggleTheme);
+    // manually build tabs in html, add listeners
+    const tab1 = document.querySelector('.tab-btn[data-chapter="1"]');
+    const tab2 = document.querySelector('.tab-btn[data-chapter="2"]');
+    if (tab1 && tab2) {
+      tab1.addEventListener('click', () => {
+        currentChapter = 1;
+        setActiveTab(1);
+        renderChapter(1);
+      });
+      tab2.addEventListener('click', () => {
+        currentChapter = 2;
+        setActiveTab(2);
+        renderChapter(2);
+      });
+    }
+    // load chapter 1 by default
+    currentChapter = 1;
+    setActiveTab(1);
+    renderChapter(1);
+  }
+  
+  // run after page load
+  window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
